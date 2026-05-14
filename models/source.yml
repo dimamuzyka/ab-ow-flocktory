@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - database: yc_hive
+    name: masterdata_exchange
+    schema: masterdata_exchange
+    tables:
+      - name: exchange_landing
+      - name: exchange_click
+        identifier: exchange_click_v4
+      - name: exchange_accept
+        identifier: exchange_accept_v6
+
+  - database: yc_hive
+    name: masterdata_exchange_hourly
+    schema: masterdata_exchange_hourly
+    tables:
+      - name: exchange_show
+        identifier: exchange_show_v4
+      - name: exchange_viewable_only_impressions
+        identifier: exchange_viewable_only_impressions_v3
+      - name: exchange_click
+        identifier: exchange_click_v4
+      - name: exchange_accept
+        identifier: exchange_accept_v6
+
+  - database: yc_hive
+    name: masterdata_general
+    schema: masterdata_general
+    tables:
+      - name: campaigns
+
+  - database: yc_hive
+    name: datamart_ai
+    schema: datamart_ai
+    tables:
+      - name: smart_exchange_fin_metrics_ts

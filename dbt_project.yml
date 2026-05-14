@@ -1,0 +1,46 @@
+name: 'abt_sandbox'
+version: '0.1.0'
+config-version: 2
+profile: 'trino'
+
+vars:
+  date_for_name: '{{ var("ds") | replace("-", "_") }}'
+  maintenance:
+    snapshots:
+      period: '7d'
+    orphan_files:
+      period: '7d'
+    sile_size: '1GB'
+    optimize_condition: WHERE "$file_modified_time" > current_timestamp - INTERVAL '2' DAY
+  abt_lookback_days: 3
+  abt_start_date: '2024-01-01'
+  abt_exclude_rechoice_button: true
+
+quoting:
+  database: false
+  schema: false
+  identifier: false
+
+models:
+  abt_sandbox:
+    datamarts:
+      +schema: datamart_exp_platform
+      +post_hook:
+        - "{{ optimize_table_by_condition() }}"
+    derivatives:
+      +schema: derivative_exp_platform
+      +post_hook:
+        - "{{ optimize_table_by_condition() }}"
+    dashboards:
+      +schema: dashboard_exp_platform
+      +materialized: view
+
+seeds:
+  abt_sandbox:
+    +schema: derivative_exp_platform
+
+dispatch:
+  - macro_namespace: dbt
+    search_order: ['abt_sandbox', 'dbt']
+  - macro_namespace: dbt_utils
+    search_order: ['dbt_utils']

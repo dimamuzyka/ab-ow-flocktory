@@ -1,0 +1,24 @@
+# Template. Real credentials should live in ~/.dbt/profiles.yml or via env vars.
+# When running locally, either:
+#   1) copy this file to ~/.dbt/profiles.yml and fill values, OR
+#   2) export DBT_HOST / DBT_PORT / DBT_USER / DBT_PASSWORD and run
+#      `dbt run --profiles-dir .` (jinja env_var below).
+config:
+  warn_error_options:
+    include:
+      - NoNodesForSelectionCriteria
+
+trino:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      host: "{{ env_var('DBT_HOST', '') }}"
+      port: "{{ env_var('DBT_PORT', '443') | int }}"
+      method: ldap
+      user: "{{ env_var('DBT_USER', '') }}"
+      password: "{{ env_var('DBT_PASSWORD', '') }}"
+      schema: "dev"
+      database: "yc_iceberg"
+      work_group: analytics
+      threads: 4

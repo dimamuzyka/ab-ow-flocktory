@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: abt_tp_buckets_mapping
+    description: >
+      TP-bucket -> site_id mapping (6 групп). STUB — нужно импортировать
+      реальный список из yc_hive.temp.tp_buckets_mapping перед использованием.
+    config:
+      column_types:
+        group_id: integer
+        site_id: integer
+    columns:
+      - name: group_id
+        description: TP-bucket id (1..6)
+      - name: site_id
+        description: site_id из exchange.site_id
